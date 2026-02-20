@@ -13,6 +13,7 @@ set(SOURCES
     src/type_conversion.cpp
     src/declarations.cpp
     src/memory_and_resources.cpp
+    src/sensor.cpp
 )
 
 # Create executable
