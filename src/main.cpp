@@ -1,4 +1,5 @@
 #include "demo.h"
+#include "sensor.h"
 #include <iostream>
 
 // ============================================================
@@ -34,6 +35,25 @@ int main()
     std::cout << "\n--- Memory & Resources ---" << std::endl;
     std::cout << "5! = " << compute_factorial(5) << std::endl;
     run_memory_demo();
+
+    // --- Sensor Module Demos ---
+    std::cout << "\n--- Sensor Module ---" << std::endl;
+    std::cout << "Temp sensor 3: " << sensor::read_temperature(3) << std::endl;
+
+    double readings[] = {22.5, -50.0, 130.0, 18.3};
+    std::cout << "Filtered: " << sensor::filter_readings(readings, 4) << std::endl;
+
+    sensor::SensorReading batch[] = {
+        {22.5, 45.0, 0},
+        {35.1, 80.0, 1},
+        {-10.0, 20.0, 2}
+    };
+    sensor::process_batch(batch, 3);
+
+    std::cout << "Range valid: " << sensor::validate_range(25.0, 0.0, 50.0) << std::endl;
+
+    unsigned char cdata[] = {0x01, 0x02, 0x03, 0x04};
+    std::cout << "Checksum: " << sensor::compute_checksum(cdata, 4) << std::endl;
 
     std::cout << "\n=== Demo Complete ===" << std::endl;
     return 0;
