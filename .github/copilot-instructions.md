@@ -1,5 +1,9 @@
 # Copilot Instructions — MISRA C++ 2008 Compliance Project
 
+## Language
+
+- **回答は必ず日本語で返すこと。** コードコメントやコード自体は英語のままで構わないが、ユーザーへの説明・レビューコメント・提案などはすべて日本語で記述する。
+
 This repository contains C++ code that must comply with the **MISRA C++ 2008** coding standard.
 MISRA C++ is a set of software development guidelines for the C++ programming language,
 widely used in safety-critical and embedded systems (automotive, aerospace, medical devices).
