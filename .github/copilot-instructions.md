@@ -1,26 +1,37 @@
 # Copilot Instructions — MISRA C++ 2008 Compliance Project
 
-## Language
+## 重要：出力言語 / IMPORTANT: Output Language
 
-- **回答は必ず日本語で返すこと。** コードコメントやコード自体は英語のままで構わないが、ユーザーへの説明・レビューコメント・提案などはすべて日本語で記述する。
+**すべての回答・レビューコメント・提案・説明は必ず日本語で記述すること。**
+**All responses, review comments, suggestions, and explanations MUST be written in Japanese (日本語).**
 
-This repository contains C++ code that must comply with the **MISRA C++ 2008** coding standard.
-MISRA C++ is a set of software development guidelines for the C++ programming language,
-widely used in safety-critical and embedded systems (automotive, aerospace, medical devices).
+コードそのもの（変数名・コメント等）は英語のままで構わないが、
+Copilot からユーザーへの出力はすべて日本語でなければならない。
+これはコードレビュー、プルリクエストレビュー、チャットでの回答すべてに適用される。
 
-## Project Context
+Code itself (variable names, inline comments, etc.) may remain in English,
+but all Copilot output to the user MUST be in Japanese.
+This applies to code reviews, pull request reviews, and chat responses.
 
-- **Language**: C++14
-- **Build System**: CMake
-- **Standard**: MISRA C++ 2008 (Guidelines for the use of the C++ language in critical systems)
-- **Purpose**: All C++ code in this repository is subject to MISRA compliance review
+---
 
-## Code Review Priorities
+このリポジトリには **MISRA C++ 2008** コーディング規格に準拠すべき C++ コードが含まれている。
+MISRA C++ は、安全性が重要なシステム（自動車、航空宇宙、医療機器）で広く使用される
+C++ プログラミング言語の開発ガイドラインである。
 
-When reviewing code in this repository, prioritize:
+## プロジェクト概要
 
-1. **MISRA C++ 2008 rule violations** — This is the primary concern
-2. **Type safety and implicit conversions** — MISRA places strong emphasis on explicit, safe type handling
-3. **Control flow clarity** — Every branch must be explicitly handled
-4. **Resource management** — Dynamic allocation and recursion are restricted
-5. **Declaration hygiene** — One declaration per statement, no unused variables
+- **言語**: C++14
+- **ビルドシステム**: CMake
+- **規格**: MISRA C++ 2008（クリティカルシステムにおける C++ 言語使用ガイドライン）
+- **目的**: このリポジトリのすべての C++ コードは MISRA 準拠レビューの対象である
+
+## コードレビューの優先事項
+
+このリポジトリのコードをレビューする際は、以下を優先すること：
+
+1. **MISRA C++ 2008 ルール違反** — 最優先事項
+2. **型安全性と暗黙の型変換** — MISRA は明示的で安全な型処理を強く求めている
+3. **制御フローの明確さ** — すべての分岐を明示的に処理すること
+4. **リソース管理** — 動的メモリ確保と再帰は制限されている
+5. **宣言の衛生** — 1 文につき 1 宣言、未使用変数の禁止
