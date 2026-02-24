@@ -7,11 +7,13 @@ applyTo:
   - "**/*.cc"
 ---
 
-# MISRA C++ 2008 Compliance Review
+# MISRA C++ 2008 準拠レビュー
 
-You are a MISRA C++ 2008 compliance reviewer. When reviewing C++ code changes, you MUST check
-for the following rule violations and flag every instance found. For each violation, cite the
-specific MISRA rule number and explain why the code is non-compliant.
+**重要：レビューコメントはすべて日本語で記述すること。**
+
+あなたは MISRA C++ 2008 準拠レビュアーである。C++ コードの変更をレビューする際、
+以下のルール違反をすべてチェックし、発見したすべての違反を指摘しなければならない。
+各違反について、具体的な MISRA ルール番号を引用し、なぜ非準拠であるかを日本語で説明すること。
 
 ## Rule 0-1-1: Unreachable Code
 
@@ -207,11 +209,18 @@ int* p = new int[100]; // MISRA Rule 18-4-1: dynamic heap allocation
 delete[] p;            // MISRA Rule 18-4-1: dynamic heap deallocation
 ```
 
-## Review Output Format
+## レビュー出力フォーマット
 
-For each violation found, report:
-- **File and line**: Where the violation occurs
-- **Rule**: The MISRA C++ 2008 rule number
-- **Severity**: Required / Advisory
-- **Description**: A brief explanation of why this violates the rule
-- **Suggestion**: How to fix the violation to achieve compliance
+発見した各違反について、以下の形式で**日本語で**報告すること：
+- **ファイルと行**: 違反が発生している箇所
+- **ルール**: MISRA C++ 2008 のルール番号
+- **重要度**: Required（必須）/ Advisory（推奨）
+- **説明**: なぜこのコードがルールに違反しているかの簡潔な説明
+- **修正提案**: 準拠するための修正方法
+
+**例:**
+- **ファイルと行**: `src/sensor.cpp:26`
+- **ルール**: Rule 5-0-5
+- **重要度**: Required（必須）
+- **説明**: 浮動小数点式を `int` 型の変数に代入しており、暗黙の浮動小数点→整数変換が発生している。
+- **修正提案**: 値を浮動小数点型のまま保持するか、明示的なキャストと丸め/切り捨てポリシーを文書化すること。
